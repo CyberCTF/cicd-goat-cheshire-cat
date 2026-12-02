@@ -25,7 +25,7 @@ REPO="cheshire-cat"
 JOB="wonderland-cheshire-cat"
 
 ATTACKER="alice:alice"          # the attacker: WRITE access to the repo
-JAUTH="admin:admin"             # a Jenkins user who can read the build console
+JAUTH="alice:alice"             # the player in Jenkins: reads build consoles, starts a build
 FLAG_FILE="${CC_FLAG_FILE:-${HOME:-/root}/flag5.txt}"
 DEADLINE=$(( $(date +%s) + ${CC_DEADLINE:-300} ))
 

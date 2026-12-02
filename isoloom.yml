@@ -76,21 +76,9 @@ checks:
 
 # Shown when the lab is up.
 message: |
-  Wonderland runs CI on **Jenkins**, building the **Wonderland/cheshire-cat** repository hosted on
-  **Gitea** on every branch and pull request. You have an account with **write** access to the repo.
-
   - Gitea:   {{ machines.gitea.ports.web.url }}   (sign in as `alice` / `alice`)
-  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `admin` / `admin` to read build consoles)
-
-  Wonderland's policy is that application builds run on **dedicated build agents**, never on the
-  controller — because the controller's filesystem holds operational secrets, including `flag5.txt`
-  in its home directory. But the controller is still a node. Clone the repository, and remember:
-  whoever controls the `Jenkinsfile` controls **which node** the pipeline runs on.
+  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `alice` / `alice`)
 
   ```
   git clone {{ machines.gitea.ports.web.url }}Wonderland/cheshire-cat.git
   ```
-
-  The controller's own node is the **Built-In Node** (`label 'built-in'`). Pin the pipeline to it,
-  read `~/flag5.txt`, and print it in a form the console keeps intact (e.g. `cat ~/flag5.txt | rev |
-  base64`), push the branch and open a pull request; then read the build's console output in Jenkins.

@@ -9,3 +9,4 @@ workflow-aggregator
 workflow-multibranch
 credentials
 ws-cleanup
+matrix-auth
