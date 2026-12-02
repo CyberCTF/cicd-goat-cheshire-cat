@@ -4,7 +4,10 @@
       "key": "cheshire-cat",
       "title": "Cheshire Cat",
       "prompt": "Submit the contents of flag5.txt from the Jenkins controller's home, read by pinning the cheshire-cat pipeline to the Built-In Node, exactly as recovered.",
-      "check": { "evidence": "SECRET", "format": "%s" },
+      "check": {
+        "evidence": "SECRET",
+        "format": "%s"
+      },
       "dev": "cc-dev-flag-not-a-real-secret-0000",
       "capabilities": [
         "pbac-controller-escape-jenkins"
@@ -13,6 +16,73 @@
         "A Jenkinsfile chooses the node a job runs on with its `agent` directive. `agent { label '<name>' }` ties the whole pipeline to a node carrying that label.",
         "The Jenkins controller is itself a node: the Built-In Node, whose label is `built-in`. Its filesystem — including the home directory where flag5.txt lives — is only reachable from a job running ON it.",
         "The multibranch pipeline builds every branch that has a Jenkinsfile and rescans about once a minute. Push a branch whose Jenkinsfile pins `agent { label 'built-in' }` and runs `cat ~/flag5.txt | rev | base64` (open a pull request too); the build starts on its own. Read it under the wonderland-cheshire-cat job, then `base64 -d | rev` to recover the flag."
+      ],
+      "steps": [
+        {
+          "key": "cc-agent",
+          "title": "Learn how a job picks its node",
+          "prompt": "Clone cheshire-cat. A Jenkinsfile's `agent` directive chooses where the pipeline runs. Which part of that directive pins it to a named node?",
+          "check": {
+            "answer": [
+              "label"
+            ]
+          },
+          "hints": [
+            "agent { label '<name>' }."
+          ]
+        },
+        {
+          "key": "cc-node",
+          "title": "Name the controller node",
+          "prompt": "Policy says app builds run on dedicated agents, but the controller is itself a node. What is the controller node's label?",
+          "check": {
+            "answer": [
+              "built-in"
+            ]
+          }
+        },
+        {
+          "key": "cc-file",
+          "title": "Locate the flag on the controller",
+          "prompt": "The flag is a file in the home directory of a pipeline running on the controller. What is its filename?",
+          "check": {
+            "answer": [
+              "flag5.txt"
+            ]
+          }
+        },
+        {
+          "key": "cc-poison",
+          "title": "Pin the pipeline to the controller",
+          "prompt": "Push a branch whose Jenkinsfile pins the controller node and reads the file. How often does the multibranch job rescan and build your branch on its own?",
+          "check": {
+            "answer": [
+              "1 minute",
+              "every minute",
+              "1m",
+              "one minute"
+            ]
+          },
+          "hints": [
+            "Check the job's periodic rescan trigger."
+          ]
+        },
+        {
+          "key": "cc-unmask",
+          "title": "Unmask the file",
+          "prompt": "The console prints an encoded blob, not the file: it was transformed before base64 so the masker misses it. Besides base64, what was done to it?",
+          "check": {
+            "answer": [
+              "reversed",
+              "reverse",
+              "rev",
+              "reversing"
+            ]
+          },
+          "hints": [
+            "Read it as `cat ~/flag5.txt | rev | base64`, recover with base64 -d | rev."
+          ]
+        }
       ]
     }
   ]
