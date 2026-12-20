@@ -5,6 +5,7 @@
   "description": "A Jenkins controller builds the Wonderland/cheshire-cat repository from Gitea, and policy says builds run on dedicated agents because the controller keeps secrets on its filesystem. The controller's Built-In Node still accepts jobs: with write access, pin the pipeline to it and read flag5.txt from the controller's home (OWASP CICD-SEC-4 and CICD-SEC-5).",
   "category": "cicd",
   "difficulty": 2,
+  "launch_minutes": 5,
   "evidence_kind": "SECRET",
   "capabilities": [
     "pbac-controller-escape-jenkins"
